@@ -1,5 +1,5 @@
 # Paradigm Pet Professionals – Website Prototype
-Link: 
+Link: https://dre-diederich.github.io/Professional-Pet-Care-Consultation-Website/
 
 ## Project Overview
 
