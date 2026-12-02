@@ -1,0 +1,277 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="cats.css">
+        <link rel="stylesheet" href="footer.css">
+        <link rel="stylesheet" href="contact.css">
+        <title>Consultation Request Form</title>
+        <style>
+            .feeding-guide {
+                background-color: #00396D;
+            }
+            body {
+                background-color: #00396D;
+            }
+
+            /* --- Submit button --- */
+            .submit-btn {
+                width: 100%;
+                padding: 12px;
+                background-color: #00396D;
+                border: none;
+                border-radius: 5px;
+                color: white;
+                font-size: 1.1rem;
+                font-weight: bold;
+                cursor: pointer;
+            }
+                .hero {
+                    background-image: linear-gradient(-225deg, #7085B6 0%, #87A7D9 50%, #DEF3F8 100%);
+                    gap: 20px;
+                }
+                .hero-image-cat img {
+                    height: 300px;
+                }
+            
+            
+            /* The navigation is sticky on larger screens */
+            @media(min-width: 1024px) {
+                .toc-template-layout {
+                    flex-direction: row;
+                }
+                .toc-nav {
+                    position: sticky;
+                    top: 2rem;
+                    flex-basis: 300px;
+                    flex-shrink: 0;
+                    height: calc(100vh - 4rem);
+                    align-self: flex-start;
+                }
+            }
+
+                
+            /* Mobile typography adjustments */
+            @media screen and (max-width: 768px) {
+                .article-content h1 {
+                    font-size: 2rem;
+                }
+                .article-content .subtitle {
+                    font-size: 1rem;
+                    margin-bottom: 2rem;
+                }
+                .article-content h2 {
+                    font-size: 1.5rem;
+                }
+            }
+            #top-btn{
+                background-color: #DEF3F8;
+                color: #00396D;
+            }
+            .flex {
+                display: flex;
+                gap: 5px;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Single nav element, shared by desktop and mobile -->
+        <nav class="navbar" id="top">
+            <a href="home.html" class="nav-logo">
+                <img src="assets/ppp.png" alt="Paradigm Pet Professionals Logo">
+            </a>
+
+            <!-- Mobile menu toggle-->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+
+            <ul class="nav-links">
+                <li class="nav-link"><a class="link" href="home.html">Home</a></li>
+                <li class="nav-link"><a class="link" href="cats.html">Cats</a></li>
+                <li class="nav-link"><a class="link" href="dogs.html">Dogs</a></li>
+                <li class="nav-link"><a class="link" href="small_animals.html">Small Animals</a></li>
+                <li class="nav-link"><a class="link" href="contact.html">Contact</a></li>
+            </ul>
+
+            <!-- Search bar -->
+            <div class="nav-container">
+                <div class="search-container">
+                    <input class="input" type="text">
+                    <svg viewBox="0 0 24 24" stroke="#00396D" stroke-width="2" fill="#00396D" class="search__icon">
+                        <g>
+                            <path d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z">
+                            </path>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Hamburger: hidden on desktop, shown on mobile -->
+            <label for="nav-toggle" class="nav-hamburger" aria-label="Toggle navigation menu">&#9776;</label>
+        </nav>
+
+        <!-- Page Wrapper -->
+         <div class="page-wrapper">
+           
+
+            <div class="feeding-guide">
+                <!-- Contact Form -->
+                <div class="floating-form-container">
+                    <h2>Consultation Request Form</h2>
+                    <form action="#" method="post">
+                        <!-- The placeholder must be a non-empty string for the CSS :placeholder-shown to work correctly -->
+                        <fieldset>
+                            <legend>Client Contact Information</legend>
+                            <div class="flex"> <!-- First / Last Name -->
+                                <div class="form-group-float">
+                                    <input type="text" id="float-name" name="first-name" class="form-control" placeholder=" " required>
+                                    <label for="first-name" class="form-label">First Name</label>
+                                </div>
+                                <div class="form-group-float">
+                                    <input type="text" id="float-name" name="last-name" class="form-control" placeholder=" " required>
+                                    <label for="last-name" class="form-label">Last Name</label>
+                                </div>
+                            </div> <!-- First / Last Name -->
+                            <div class="form-group-float">
+                                <input type="email" id="float-email" name="email" class="form-control" placeholder=" " required>
+                                <label for="email" class="form-label">Your Email</label>
+                            </div>
+
+                            <div class="form-group-float">
+                                <input type="text" id="float-subject" name="phone-number" class="form-control" placeholder=" " required>
+                                <label for="phone-number" class="form-label">Phone Number</label>
+                            </div>
+                            <div class="form-group-float">
+                                <Select class="form-control" name="time-zone">
+                                    <option value="EST">Eastern Standard Time (EST)</option>
+                                    <option value="CST">Central Standard Time (CST)</option>
+                                    <option value="MST">Mountain Standard Time (MST)</option>
+                                    <option value="PST">Pacific Standard Time (PST)</option>
+                                </Select>
+                                <label for="time-zone" class="form-label">Time Zone</label>
+                            </div>
+                            <div class="form-group-float">
+                                <legend>Pet Information</legend>
+                            <div class="form-group-float">
+                                <input type="text" id="float-subject" name="pet-name" class="form-control" placeholder=" " required>
+                                <label for="pet-name" class="form-label">Name</label>
+                            </div>
+                            <div class="form-group-float">
+                                <input type="text" id="float-subject" name="type" class="form-control" placeholder=" " required>
+                                <label for="type" class="form-label">Pet Type</label>
+                            </div>
+                            <div class="form-group-float">
+                                <input type="text" id="float-subject" name="age" class="form-control" placeholder=" " required>
+                                <label for="age" class="form-label">Age</label>
+                            </div>
+                            </div>
+                        </fieldset>
+
+
+
+                        <button type="submit" class="submit-btn">Submit</button>
+                    </form>
+                </div>
+            </div>
+            <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.toc-template');
+            if (!container) return;
+        
+            const tocLinks = container.querySelectorAll('#toc-list a');
+            const sections = [];
+
+            // Get all the sections that the TOC links point to
+            tocLinks.forEach(link => {
+                const sectionId = link.getAttribute('href').substring(1);
+                const section = document.getElementById(sectionId);
+                if(section) {
+                    sections.push(section);
+                }
+            });
+
+            if (sections.length === 0) return;
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Remove active class and aria-current from all links
+                        tocLinks.forEach(link => {
+                            link.classList.remove('active');
+                            link.removeAttribute('aria-current');
+                        });
+                        
+                        // Add active class and aria-current to the link for the intersecting section
+                        const link = container.querySelector(`#toc-list a[href="#${entry.target.id}"]`);
+                        if (link) {
+                            link.classList.add('active');
+                            link.setAttribute('aria-current', 'true');
+                        }
+                    }
+                });
+            }, {
+                rootMargin: '-50% 0px -50% 0px', // Highlights the item when it's in the middle of the screen
+                threshold: 0
+            });
+
+            // Close the mobile nav menu after tapping a TOC link
+            const navToggle = document.getElementById('nav-toggle');
+            tocLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navToggle) navToggle.checked = false;
+                });
+            });
+        
+            // Observe each section
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+
+        // Close the mobile nav menu after tapping a primary nav link
+        document.addEventListener('DOMContentLoaded', () => {
+            const navToggle = document.getElementById('nav-toggle');
+            document.querySelectorAll('.nav-links .link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navToggle) navToggle.checked = false;
+                });
+            });
+        });
+    </script>
+            
+         </div>
+         <div class="top-btn">
+            <button id="top-btn" >&#8679;</button>
+        </div>
+    <script src="script.js"></script>
+    </body>
+
+    <footer class="footer-illustrated" role="contentinfo">
+        <div class="container">
+            <div class="footer-illustrated__main">
+                <div class="footer-illustrated__links-container">
+                    <div class="footer-illustrated__links">
+                        <h3>Pet Care Resources</h3>
+                        <ul>
+                            <li><a href="home.html">Home</a></li>
+                            <li><a href="cats.html">Cats</a></li>
+                            <li><a href="dogs.html">Dogs</a></li>
+                            <li><a href="small_animals.html">Small Animals</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-illustrated__links">
+                        <h3>Get in Touch</h3>
+                        <ul>
+                            <li><a href="contact.html">Book Consultation</a></li>
+                        </ul>
+                    </div>
+                    
+                </div>
+                <div class="footer-illustrated__artwork">
+                    <!-- Placeholder illustration SVG. Replace with your own. -->
+                    <img src="assets/ppp.png" alt="Paradigm Pet Professionals Logo">
+                </div>
+            </div>
+            
+        </div>
+    </footer>
+</html>

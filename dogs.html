@@ -1,0 +1,350 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="cats.css">
+        <link rel="stylesheet" href="toc.css">
+        <link rel="stylesheet" href="footer.css">
+        <title>Dog's Activity Needs & Pexpert Advice</title>
+        <style>
+            /* Page-specific layout (not duplicated in styles.css) */
+            main {
+                flex-grow: 1;
+            }
+
+            .main-content {
+                padding: 2rem 0;
+            }
+
+            body {
+                font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+                background-color: #ffffff;
+                color: #334155;
+            }
+
+            .hero {
+                    background-image: linear-gradient(-225deg, #7085B6 0%, #87A7D9 50%, #DEF3F8 100%);
+                    gap: 20px;
+                }
+            .hero-image-cat img {
+                height: 300px;
+                max-width: 100%;
+            }
+
+            .toc-template {
+                --toc-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+                --toc-primary-text-color: #334155;
+                --toc-secondary-text-color: #64748b;
+                --toc-accent-color: #6d28d9;
+                --toc-link-color: #475569;
+                --toc-active-link-color: var(--toc-accent-color);
+                --toc-bg-color: #f8fafc;
+                --toc-border-color: #e2e8f0;
+                
+                font-family: var(--toc-font-family);
+                color: var(--toc-primary-text-color);
+                width: 100%;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 2rem 1.5rem;
+            }
+
+            .toc-template *,
+            .toc-template *::before,
+            .toc-template *::after {
+                box-sizing: border-box;
+            }
+            
+            .toc-template-layout {
+                display: flex;
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            /* The navigation is sticky on larger screens */
+            @media(min-width: 1024px) {
+                .toc-template-layout {
+                    flex-direction: row;
+                }
+                .toc-nav {
+                    position: sticky;
+                    top: 2rem;
+                    flex-basis: 300px;
+                    flex-shrink: 0;
+                    height: calc(100vh - 4rem);
+                    align-self: flex-start;
+                }
+            }
+            
+            .toc-nav h2 {
+                font-size: 1rem;
+                text-transform: uppercase;
+                letter-spacing: .5px;
+                color: var(--toc-secondary-text-color);
+                margin: 0 0 1rem 0;
+                padding-bottom: 0.5rem;
+                border-bottom: 1px solid var(--toc-border-color);
+            }
+
+            #toc-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+            
+            #toc-list li {
+                margin-bottom: .5rem;
+            }
+
+            #toc-list a {
+                color: var(--toc-link-color);
+                text-decoration: none;
+                display: block;
+                font-size: 0.9rem;
+                padding: .25rem 0;
+                transition: color 0.2s;
+                border-left: 2px solid transparent;
+                padding-left: 1rem;
+            }
+            
+            /* Style for nested lists */
+            #toc-list ul {
+                list-style: none;
+                padding-left: 1rem;
+                margin-top: .5rem;
+            }
+
+            #toc-list a:hover {
+                color: var(--toc-active-link-color);
+            }
+
+            #toc-list a.active {
+                color: var(--toc-active-link-color);
+                font-weight: 600;
+                border-left-color: var(--toc-accent-color);
+            }
+
+            .article-content h1 {
+                font-size: 3rem;
+                margin-bottom: 0.5rem;
+                line-height: 1.1;
+            }
+            
+            .article-content .subtitle {
+                font-size: 1.25rem;
+                color: var(--toc-secondary-text-color);
+                margin: 0 0 3rem 0;
+            }
+            
+            .article-content h2,
+            .article-content h3 {
+                /* Ensures heading is not hidden by a fixed nav bar */
+                scroll-margin-top: 4rem; 
+            }
+
+            .article-content h2 {
+                font-size: 2rem;
+                margin-top: 3rem;
+                padding-bottom: 0.5rem;
+                border-bottom: 1px solid var(--toc-border-color);
+            }
+
+            .article-content p {
+                line-height: 1.7;
+                margin-bottom: 1.25rem;
+            }
+
+            /* Mobile typography adjustments */
+            @media screen and (max-width: 768px) {
+                .article-content h1 {
+                    font-size: 2rem;
+                }
+                .article-content .subtitle {
+                    font-size: 1rem;
+                    margin-bottom: 2rem;
+                }
+                .article-content h2 {
+                    font-size: 1.5rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Single nav element, shared by desktop and mobile -->
+        <nav class="navbar" id="top">
+            <a href="home.html" class="nav-logo">
+                <img src="assets/ppp.png" alt="Paradigm Pet Professionals Logo">
+            </a>
+
+            <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+
+            <ul class="nav-links">
+                <li class="nav-link"><a class="link" href="home.html">Home</a></li>
+                <li class="nav-link"><a class="link" href="cats.html">Cats</a></li>
+                <li class="nav-link"><a class="link" href="dogs.html">Dogs</a></li>
+                <li class="nav-link"><a class="link" href="small_animals.html">Small Animals</a></li>
+                <li class="nav-link"><a class="link" href="contact.html">Contact</a></li>
+            </ul>
+
+            <!-- Search bar -->
+            <div class="nav-container">
+                <div class="search-container">
+                    <input class="input" type="text">
+                    <svg viewBox="0 0 24 24" stroke="#00396D" stroke-width="2" fill="#00396D" class="search__icon">
+                        <g>
+                            <path d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z">
+                            </path>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Hamburger: hidden on desktop, shown on mobile -->
+            <label for="nav-toggle" class="nav-hamburger" aria-label="Toggle navigation menu">&#9776;</label>
+        </nav>
+        <section class="hero"> <!-- HERO SECTION -->
+            <div class="hero-image-cat" role="img" aria-label="Beagle Puppy Lays On Rug">
+                <img src="assets/beagle.jpg" alt="A Picture Of A Beagle Laying On the Floor">
+            </div>
+            <div class="hero-content">
+                <p class="brand-info"></p>
+                <h1 class="split-bio-hero-title">Puppie's Activity Needs Throughout Their Lifetime</h1>
+                <p class="brand-info" style="margin-bottom: 20px;">
+                    In this page, you will find more information about how to care for your pets throughout the various stages of their lives.
+                </p>
+                <button class="contact-btn">
+                    <a href="contact.html" class="hero-cta">Learn More</a>
+                </button>
+            </div>
+        </section>
+        
+        <div class="toc-template">
+            <div class="toc-template-layout">
+            
+            <nav class="toc-nav" aria-label="Table of contents">
+                <h2>On this page</h2>
+                <ul id="toc-list">
+                    <li><a href="#diet">Healthy Diet</a></li>
+                    <li><a href="#activity">Activity Needs</a></li>
+                    <li><a href="#grooming">Grooming & Handling</a></li>
+                    <li><a href="#medication">Vaccinations & Medications</a></li>
+                </ul>
+            </nav>
+        
+            <main class="article-content">
+                <h1>Health & Activity Needs</h1>
+                <p class="subtitle">Recommended by Pet Professionals</p>
+
+                <section>
+                    <h2 id="diet">A Healthy Diet</h2>
+                    <p>Throughout a dog's lifespans, they should generally be fed fewer meals as they mature. Puppies should be nursed the first two months, then introduced to three meals per day when they are about three to six months years old. Their food intake should be reduced to two meals per day when they are six months to one year old and finally reduced to one meal after they reach one year old. And a dog’s typical body mass is composed of somewhere between 60 and 70 percent water. The ASPCA says just a 10 percent decrease in body water can cause illness, and a 15 percent loss can cause death, so make sure you keep your pooch hydrated!</p>
+                </section>
+
+                <section>
+                    <h2 id="activity">Activity Needs</h2>
+                    <p>Much like humans, dogs need to have a healthy level of activity to keep their organs healthy, as well as sun and fresh air. The minimum recommended time for exercise varies greatly with breed and size differences, but generally a range of 30–120 minutes of exercise is recommended per day! Can you imagine exercising two hours per day? OK, I know that wouldn't bother some of you reading this. But the thought of it to me makes me cringe! And by the way, exercising your dog does not mean you are being challenged to a push-up contest. Brisk walks are OK too! You can also choose from a variety of toys to encourage physical activity; just be sure they are age appropriate and do not pose a choking hazard. Pay careful attention to toys that require supervision.</p>
+                </section>
+
+                <section>
+                    <h2 id="grooming">Grooming & Handling</h2>
+                    <p>Keeping your furry family member clean is important to its health. So be sure to brush frequently to reduce the amount of shedding and prevent matted and tangled fur that can prove to be extremely difficult to remove. Check for insects such as ticks and fleas, especially after visiting heavily wooded areas. Bathing is not only important to your dog’s health but can be an exercise depending on how strong willed the dog is. Rinse all of the soap out, as any residual soap can result in a rash. Be sure the soap is formulated for your puppy or dog, since harsh soaps can cause allergic reactions. And as always, be careful how you handle your loved one. No matter the size of your dog, you need to be cautious as you carry your canine. If you have a small dog, then cradle the pup with one hand under the chest and the forearm supporting the back half. If it is a large dog, reach under the belly with both your arms perpendicular to the dog, and use each arm to support the chest and rear as you lift.</p>
+                </section>
+
+                <section>
+                    <h2 id="medication">Vaccinations & Medications</h2>
+                    <p>You should always consult with your veterinarian, but there is a core set of vaccines that are typically recommended. Vaccines that reduce the exposure risk to things such as hepatitis, rabies, and parvovirus. Others may be determined by your vet depending on the environment in which the dog resides. Some of these include Bordetella bronchiectasis, Borrelia burgdorferi, and Leptospira bacteria.</p>
+                </section>
+            </main>
+            
+        </div>
+
+        
+        <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.toc-template');
+            if (!container) return;
+        
+            const tocLinks = container.querySelectorAll('#toc-list a');
+            const sections = [];
+
+            // Get all the sections that the TOC links point to
+            tocLinks.forEach(link => {
+                const sectionId = link.getAttribute('href').substring(1);
+                const section = document.getElementById(sectionId);
+                if(section) {
+                    sections.push(section);
+                }
+            });
+
+            if (sections.length === 0) return;
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Remove active class and aria-current from all links
+                        tocLinks.forEach(link => {
+                            link.classList.remove('active');
+                            link.removeAttribute('aria-current');
+                        });
+                        
+                        // Add active class and aria-current to the link for the intersecting section
+                        const link = container.querySelector(`#toc-list a[href="#${entry.target.id}"]`);
+                        if (link) {
+                            link.classList.add('active');
+                            link.setAttribute('aria-current', 'true');
+                        }
+                    }
+                });
+            }, {
+                rootMargin: '-50% 0px -50% 0px', // Highlights the item when it's in the middle of the screen
+                threshold: 0
+            });
+        
+            // Observe each section
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+        </script>
+
+    </div>
+    
+    <div class="top-btn">
+        <button id="top-btn">&#8679;</button>
+    </div>
+
+    <script src="script.js"></script>
+    </body>
+    <footer class="footer-illustrated" role="contentinfo">
+        <div class="container">
+            <div class="footer-illustrated__main">
+                <div class="footer-illustrated__links-container">
+                    <div class="footer-illustrated__links">
+                        <h3>Pet Care Resources</h3>
+                        <ul>
+                            <li><a href="home.html">Home</a></li>
+                            <li><a href="cats.html"></a>Cats</li>
+                            <li><a href="dogs.html">Dogs</a></li>
+                            <li><a href="small_animals.html">Small Animals</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-illustrated__links">
+                        <h3>Get in Touch</h3>
+                        <ul>
+                            <li><a href="contact.html">Book a Virtual Consultation</a></li>
+                        </ul>
+                    </div>
+                    
+                </div>
+                <div class="footer-illustrated__artwork">
+                    <!-- Placeholder illustration SVG. Replace with your own. -->
+                    <img src="assets/ppp.png" alt="Paradigm Pet Professionals Logo">
+                </div>
+            </div>
+            
+        </div>
+    </footer>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>(Home) Paradigm Pet Professionals</title>
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="cats.css">
+    <link rel="stylesheet" href="footer.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        html {
+            max-width: 100%;
+        }
+
+        /* Basic body styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #ffffff;
+            color: #334155;
+        }
+
+        .hero {
+            background-image: linear-gradient(-225deg, #7085B6 0%, #87A7D9 50%, #DEF3F8 100%);        
+        }
+
+        .page-wrapper {
+            overflow-x: hidden;
+            gap: 0;
+        }
+
+        #bookbtn {
+            background-color: var(--Midnight);
+            border-radius: 10px;
+        }
+
+        #learnbtn {
+            border-radius: 10px;
+            border: 1px solid #00396D;
+            color: #00396D;
+        }
+
+        #learnbtn:hover {
+            cursor: pointer;
+        }
+
+        /* Card grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem 4rem;
+            background-color: #ffffff;
+        }
+
+        .card:hover {
+            cursor: pointer;
+            transform: scale(1.05);
+        }
+        
+        /* Mobile typography adjustments */
+        @media screen and (max-width: 768px) {
+            .article-content h1 {
+                font-size: 2rem;
+            }
+            .article-content .subtitle {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+            .article-content h2 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Tablets / iPads */
+        @media screen and (max-width: 1100px) {
+            .hero {
+                padding-bottom: 40px;
+            }
+            .hero-img {
+                max-height: 450px;
+                max-width: 30vw;
+            }
+        }
+
+    </style>
+</head>
+<body >
+
+    <!-- Single nav element, shared by desktop and mobile -->
+    <nav class="navbar" id="top">
+        <a href="home.html" class="nav-logo">
+            <img src="assets/ppp.png" alt="Paradigm Pet Professionals Logo">
+        </a>
+
+        <!-- Mobile menu toggle -->
+        <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+
+        <ul class="nav-links">
+            <li class="nav-link"><a class="link" href="home.html">Home</a></li>
+            <li class="nav-link"><a class="link" href="cats.html">Cats</a></li>
+            <li class="nav-link"><a class="link" href="dogs.html">Dogs</a></li>
+            <li class="nav-link"><a class="link" href="small_animals.html">Small Animals</a></li>
+            <li class="nav-link"><a class="link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <!-- Search bar -->
+        <div class="nav-container">
+            <div class="search-container">
+                <input class="input" type="text">
+                <svg viewBox="0 0 24 24" stroke="#00396D" stroke-width="2" fill="#00396D" class="search__icon">
+                    <g>
+                        <path d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z">
+                        </path>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Hamburger: hidden on desktop, shown on mobile -->
+        <label for="nav-toggle" class="nav-hamburger" aria-label="Toggle navigation menu">&#9776;</label>
+    </nav>
+    <div class="page-wrapper">
+        <div class="hero"> <!-- Hero Section -->
+            <div class="hero-content">
+                <p class="brand-info">
+                    Trusted by 120,000+ pet owners
+                </p>
+                <h1 class="hero-h1" style="font-family: Lora, serif;">
+                    Expert care advice for every pet.
+                </h1>
+                <p class="brand-info">
+                    Paradigm Pet Professionals has 12 years of experience working with pet owners, certifications in pet health and nutrition, and customer recognition for outstanding support.
+                </p>
+                <div class="hero-btn-row">
+                    <button id="bookbtn" class="hero-btn">
+                        <a style="text-decoration: none; color: #ffffff;" href="#guides">Our Mission</a>
+                    </button>
+                    <button style="background-color: #00396D;" id="learnbtn" class="hero-btn">
+                        <a style="text-decoration: none; color: #ffffff;" href="contact.html">Talk to a Pexpert</a>
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative hidden md:block">
+                <div class="hero-img">
+                    <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=700&amp;h=525&amp;fit=crop&amp;auto=format" alt="Happy golden retriever outdoors" class="hero-img">
+                </div>
+                <div class="hero-svg">
+                    <div class="hero-img-certificate">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield text-accent">
+                            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z">
+                            </path>
+                        </svg>
+                        <span class="cert">
+                            Vet-reviewed content
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- HERO SECTION END -->
+
+        <!-- Cards -->
+        <section class="guides" id="guides">
+            <div style="padding: 3rem 2rem;" class="card-grid">
+
+                <article class="card">
+                    <div class="card-thumb">
+                        <img src="assets/istockphoto-1795133707-612x612.jpg" alt="A Pet Owner petting their happy dog and cat on the couch">
+                    </div>
+                    <div class="card-body">
+                        <h3>Our Mission</h3>
+                        <p>Our mission is to offer resources to help you care for your loved ones.</p>
+                        <a href="contact.html" class="card-link">Learn more →</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-thumb">
+                        <img src="assets/360_F_2072269796_n0VIzhnC3OIZbEc5zlnI0nQNHluslB16.jpg" alt="A Cat, Dog, and Bunny Peaking their heads above a table">
+                    </div>
+                    <div class="card-body">
+                        <h3>Pet Care Advice</h3>
+                        <p>Get Advice from Pet Professionals for Exercise needs, grooming, diet, and vaccination schedules.</p>
+                        <a href="dogs.html#diet" class="card-link">Learn more →</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-thumb">
+                        <img class="adoption" src="assets/dog-adoption.jpg" alt="A Sad and Lonely Dog in a Shelter">
+                    </div>
+                    <div class="card-body">
+                        <h3>Adoption Resources</h3>
+                        <p>The following organizations can help you find and adopt the perfect companion:</p>
+                        <a href="https://aarcs.ca/" class="card-link">Learn more →</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </div> <!-- /page-wrapper -->
+
+    <!-- Book Consultation Offer -->
+    <div class="floating-form-container" style="background-color: #6699cc;">
+        <div style="justify-content: center; display: flex; flex-direction: column;">
+            <h3 style="color: #eeeeee;">Ready to Meet with a Pexpert?</h3>
+            <button style="background-color: #FFC000;"><a style="text-decoration: none; color: #00396D;" href="contact.html">Schedule Consultation</a></button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.toc-template');
+            if (!container) return;
+        
+            const tocLinks = container.querySelectorAll('#toc-list a');
+            const sections = [];
+
+            // Get all the sections that the TOC links point to
+            tocLinks.forEach(link => {
+                const sectionId = link.getAttribute('href').substring(1);
+                const section = document.getElementById(sectionId);
+                if(section) {
+                    sections.push(section);
+                }
+            });
+
+            if (sections.length === 0) return;
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Remove active class and aria-current from all links
+                        tocLinks.forEach(link => {
+                            link.classList.remove('active');
+                            link.removeAttribute('aria-current');
+                        });
+                        
+                        // Add active class and aria-current to the link for the intersecting section
+                        const link = container.querySelector(`#toc-list a[href="#${entry.target.id}"]`);
+                        if (link) {
+                            link.classList.add('active');
+                            link.setAttribute('aria-current', 'true');
+                        }
+                    }
+                });
+            }, {
+                rootMargin: '-50% 0px -50% 0px', // Highlights the item when it's in the middle of the screen
+                threshold: 0
+            });
+
+            // Close the mobile nav menu after tapping a TOC link
+            const navToggle = document.getElementById('nav-toggle');
+            tocLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navToggle) navToggle.checked = false;
+                });
+            });
+        
+            // Observe each section
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+
+        // Close the mobile nav menu after tapping a primary nav link
+        document.addEventListener('DOMContentLoaded', () => {
+            const navToggle = document.getElementById('nav-toggle');
+            document.querySelectorAll('.nav-links .link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navToggle) navToggle.checked = false;
+                });
+            });
+        });
+    </script>
+
+    <div class="top-btn">
+        <button id="top-btn" >&#8679;</button>
+    </div>
+    <script src="script.js"></script>
+
+</body>
+<footer class="footer-illustrated" role="contentinfo">
+    <div class="container">
+        <div class="footer-illustrated__main">
+            <div class="footer-illustrated__links-container">
+                <div class="footer-illustrated__links">
+                    <h3>Pet Care Resources</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="cats.html">Cats</a></li>
+                        <li><a href="dogs.html">Dogs</a></li>
+                        <li><a href="small_animals.html">Small Animals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-illustrated__links">
+                    <h3>Get in Touch</h3>
+                    <ul>
+                        <li><a href="contact.html">Book Consultation</a></li>
+                    </ul>
+                </div>
+                
+            </div>
+            <div class="footer-illustrated__artwork">
+                <!-- Placeholder illustration SVG. Replace with your own. -->
+                <img src="assets/ppp.png" alt="Paradigm Pet Professionals Logo">
+            </div>
+        </div>
+        
+    </div>
+    </footer>
+</html>

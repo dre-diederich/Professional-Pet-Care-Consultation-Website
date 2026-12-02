@@ -1,0 +1,658 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Locks Nav bar & disables overscrolling */
+html {
+    overscroll-behavior-y: none;
+    overscroll-behavior-x: none;
+    max-width: 100%;
+    scroll-behavior: smooth;
+}
+
+/* Extends DOM elements */
+body {
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    overscroll-behavior-x: none;
+}
+
+html, body {
+    padding: 0;
+    margin: 0;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+:root {
+    --footer-bg: #fdf6e3;
+    --dark-text: #00396D;
+    --grey-text: #676767;
+    --link-hover: #FFC000;
+}
+
+/* Base .container - used by page sections (e.g. footer) */
+.container {
+    width: 90%;
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Sidebar Menu */
+.menu-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+
+/* From Uiverse.io by Smit-Prajapati */
+.nav-container {
+  position: relative;
+  background: linear-gradient(135deg, rgb(179, 208, 253) 0%, rgb(164, 202, 248) 100%);
+  border-radius: 1000px;
+  padding: 10px;
+  display: grid;
+  place-content: center;
+  z-index: 0;
+  margin: 0 10px;
+  min-width: 150px;
+  max-width: 500px;
+}
+
+.search-container {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, rgb(218, 232, 247) 0%, rgb(214, 229, 247) 100%);
+  padding: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.search-container::after, .search-container::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  position: absolute;
+}
+
+.search-container::before {
+  top: -1px;
+  left: -1px;
+  background: linear-gradient(0deg, rgb(218, 232, 247) 0%, rgb(255, 255, 255) 100%);
+  z-index: -1;
+}
+
+.search-container::after {
+  bottom: -1px;
+  right: -1px;
+  background: linear-gradient(0deg, rgb(163, 206, 255) 0%, rgb(211, 232, 255) 100%);
+  box-shadow: rgba(79, 156, 232, 0.7019607843) 3px 3px 5px 0px, rgba(79, 156, 232, 0.7019607843) 5px 5px 20px 0px;
+  z-index: -2;
+}
+
+.input {
+  padding: 10px;
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(135deg, rgb(218, 232, 247) 0%, rgb(214, 229, 247) 100%);
+  border: none;
+  color: #9EBCD9;
+  font-size: 20px;
+  border-radius: 50px;
+}
+
+.input:focus {
+  outline: none;
+  background: linear-gradient(135deg, rgb(239, 247, 255) 0%, rgb(214, 229, 247) 100%);
+}
+
+.search__icon {
+  width:30px;
+  aspect-ratio: 1;
+  border-left: 2px solid white;
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-radius: 50%;
+  padding-left: 12px;
+  margin-right: 10px;
+}
+
+.search__icon:hover {
+  border-left: 3px solid white;
+  cursor: pointer;
+}
+
+.search__icon path {
+  fill: white;
+}
+
+* {
+    font-family: sans-serif;
+    --Midnight: #00396D;
+    --Blue-sky: #6699CC;
+    --Grey: #676767;
+    --Silver: #BDBDBD;
+    --Accent: #FFC000;
+    --OffWhite: #EEEEEE;
+}
+
+
+/* Clip horizontal overflow here instead of on html/body,
+   so position: sticky on .navbar keeps working reliably */
+.page-wrapper {
+    overflow-x: hidden;
+    gap: 0;
+}
+
+header {
+    background-color: #fff;
+    color: #EEEEEE;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    position: relative;
+}
+
+.header-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-right: 40px;
+    background-color: transparent;
+    z-index: 3000;
+    padding: 1rem 2rem;
+    position: relative;
+}
+
+section svg {
+    transform: rotate(180);
+}
+.header-left img {
+    height: 80px;
+}
+
+.business-name {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.company-name {
+    font-weight: 400;
+}
+
+.company-desc {
+    font-weight: 400;
+}
+
+/* --- Single nav: shared by desktop + mobile --- */
+.navbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  padding: 1rem 4rem;
+  min-height: 60px;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--Midnight);
+  color: #ffffff;
+  gap: 24px;
+}
+
+
+.nav-logo img {
+    height: 80px;
+    width: auto;
+    border: 3px solid #00396D;
+    border-radius: 20px;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  position: relative;
+  text-decoration: none;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.link  {
+  color: #ffffff;
+  text-decoration: none;
+  position: relative;
+}
+
+.link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background-color: #6699CC;
+    transition: width 0.3s ease-in-out;
+}
+.link:hover::after{
+    width: 100%;
+}
+
+.link.active::after,
+.link[aria-current="page"]::after {
+    width: 100%;
+}
+
+
+
+.nav-hamburger {
+    color: #ffffff;
+}
+
+.search-bar {
+    display: flex;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    padding-right: 45px;
+    font-size: 0.75rem;
+}
+
+.search-bar input {
+    border-radius: 10px;
+    width: 220px;
+    padding-right: 45px;
+}
+
+/* Hero updates */
+.hero {
+    height: 80vh;
+    padding: 1rem 1rem;
+    align-items: center;
+    background-color: #9EBCD9;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+.hero-content {
+    background-color: #eeeeee;
+    color: #00396D;
+    border-radius: 12px;
+    padding-bottom: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+    min-height: 40vh;
+    max-width: 540px;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+}
+.hero-content button {
+    justify-content: center;
+}
+
+.brand-info {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    padding-top: 1rem;
+    color: #00396D;
+    text-align: center;
+}
+.hero h1 {
+    text-align: center;
+}
+
+.hero-img img {
+    border-radius: 20px;
+}
+.cert {
+    color: white;
+}
+.contact-btn {
+    justify-content: center;
+}
+.hero-btn-row {
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    padding-top: 1rem;
+    min-height: 30px;
+}
+.hero-cta {
+    text-decoration: none;
+    color: #00396D;
+    padding: 2rem;
+}
+#bookbtn {
+    background-color: var(--Midnight);
+    border-radius: 10px;
+}
+
+#learnbtn {
+    border-radius: 10px;
+    border: 1px solid #00396D;
+    color: #00396D;
+}
+
+#learnbtn:hover {
+    cursor: pointer;
+}
+
+/* ALL BUTTONS */
+.top-btn {
+    position: fixed;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    z-index: 99;
+}
+
+#top-btn {
+  border: none;
+  outline: none;
+  background: linear-gradient(135deg, rgb(179, 208, 253) 0%, rgb(164, 202, 248) 100%);
+  color: var(--Midnight);
+  cursor: pointer;
+  width: clamp(40px, 9vw, 52px);
+  height: clamp(40px, 9vw, 52px);
+  padding: 0;
+  border-radius: 50%;
+  font-size: clamp(14px, 4vw, 18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+button {
+    padding: 12.5px 30px;
+    border: 0;
+    border-radius: 100px;
+    background-color: #6fc5ff;
+    color: #ffffff;
+    font-weight: Bold;
+    transition: all 0.5s;
+    -webkit-transition: all 0.5s;
+}
+
+button:hover {
+    background-color: #3d94cf;
+    box-shadow: 0 0 20px #6fc5ff50;
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+.button:active {
+    background-color: #3d94cf;
+    transition: all 0.25s;
+    -webkit-transition: all 0.25s;
+    box-shadow: none;
+    transform: scale(0.98);
+}
+
+
+.guides {
+    background-color: #eeeeee;
+    padding-top: 0;
+}
+
+.guides-heading {
+    font-size: 1.6rem;
+}
+
+
+/* Card grid */
+.flex-row {
+    display: flex;
+    gap: 10px;
+    padding: 1rem 1rem;
+}
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem 1rem;
+    background-color: #676767
+}
+.card-container {
+    background-color: #ffffff;
+    z-index: 0;
+    gap: 20px;
+    padding: 2rem 4rem;
+}
+
+
+.card {
+    padding: 1px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 12px;
+    border: 2px solid #FFC000;
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+}
+
+
+.card-thumb img {
+    object-fit: fill;
+    width: 400px;
+    min-height: 300px;
+}
+
+
+.card-thumb {
+    width: 100%;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+}
+
+.card-body {
+    padding: 10px;
+    text-align: center;
+
+}
+
+.card-body h3 {
+    color: #00396D;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-body p {
+    color: #00396D;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.card-link {
+    color: #00396D;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.card-link:hover {
+    color: #FFC000;
+    text-decoration: underline;
+}
+/* From Uiverse.io by cssbuttons-io */
+.book-btn button a {
+    text-decoration: none;
+    color: white;
+    padding: 15px 25px;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   Placed at the end of the file on purpose: at equal
+   specificity, CSS uses source order as the tiebreaker, not
+   which rule is "more conditional." Any unconditional rule
+   declared after a media query will beat it regardless of
+   viewport width. Keeping these last guarantees they win.
+   ========================================================= */
+
+/* Desktop */
+@media screen and (min-width: 769px) {
+    .split-bio-hero {
+        display: flex;
+        flex-direction: row-reverse;
+    }
+    .split-bio-hero-image,
+    .split-bio-hero-content {
+        flex: 1;
+        min-height: 500px;
+    }
+    .split-bio-hero-content {
+        padding: 3rem 4rem;
+    }
+    .nav-hamburger,
+    .nav-toggle-checkbox {
+        display: none;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+
+    body {
+        width: 100%;
+    }
+
+    .footer {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .hero-content {
+        width: 100%;
+        padding-left: 0;
+        overflow: visible;
+    }
+
+    .hero-image-cat {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        height: auto;
+        width: 100%;
+        overflow: visible;
+        padding: 2rem 1.5rem;
+    }
+    .hero-h1 {
+        display: flex;
+        justify-content: center;
+        text-align: center;
+    }
+    .brand-info {
+        width: 100%;
+        padding: 1rem 1.5rem;
+    }
+    .hero-img,
+    .hero-svg {
+        display: none;
+    }
+    .guides {
+        display: flex;
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    .card-grid {
+        padding: 1.5rem 1rem;
+    }
+
+    /* ---- Mobile nav: logo + hamburger only ---- */
+    .navbar {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        padding: 0.75rem 1.25rem;
+    }
+    .nav-logo img {
+        height: 44px;
+    }
+    /* Hide the search widget on mobile to save space */
+    .nav-container {
+        display: none;
+    }
+    .nav-hamburger {
+        display: block;
+        font-size: 1.8rem;
+        line-height: 1;
+        cursor: pointer;
+    }
+    .nav-toggle-checkbox {
+        display: none;
+    }
+    /* Links are hidden by default and only drop down as an
+       overlay panel when the hamburger checkbox is checked -
+       they no longer take up space in the bar itself */
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--Midnight);
+        transition: max-height 0.3s ease;
+    }
+    .nav-toggle-checkbox:checked ~ .nav-links {
+        max-height: 400px;
+        padding: 0.5rem 0 1rem;
+        box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+    }
+    .nav-link {
+        width: 100%;
+        padding: 0.75rem 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .navbar {
+        position: relative;
+    }
+}
+
+@media screen and (max-width: 420px) {
+    .hero-content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+    .nav-logo img {
+        height: 38px;
+    }
+    #top-btn {
+        width: clamp(36px, 11vw, 44px);
+        height: clamp(36px, 11vw, 44px);
+    }
+}
+
+/* Respect very short viewports (landscape phones, small
+   screens) so the back-to-top button doesn't creep over
+   content near the bottom of the visible area */
+@media screen and (max-height: 500px) {
+    .top-btn {
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    #top-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 12px;
+    }
+}

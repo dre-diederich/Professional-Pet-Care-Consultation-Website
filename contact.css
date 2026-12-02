@@ -1,0 +1,53 @@
+.floating-form-container {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.floating-form-container h2 { text-align: center; margin-bottom: 25px; }
+
+/* -- The core styles for floating labels -- */
+.form-group-float {
+    position: relative;
+    margin-bottom: 25px;
+}
+.form-group-float .form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+.form-group-float .form-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    color: #999;
+    background-color: #fff; /* Match form background */
+    padding: 0 5px;
+    transition: all 0.2s ease;
+    pointer-events: none; /* Allows clicks to go through to the input */
+}
+/* 
+    The main effect. When the input is focused or when the placeholder is NOT shown 
+    (meaning it has content), move the label up and shrink it.
+*/
+.form-group-float .form-control:focus + .form-label,
+.form-group-float .form-control:not(:placeholder-shown) + .form-label {
+    top: -10px; /* Moves the label above the input */
+    left: 8px;
+    font-size: 0.8rem;
+    color: #007bff;
+}
+/* Add the focus color to the border as well */
+.form-group-float .form-control:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+
+
